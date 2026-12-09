@@ -4,8 +4,6 @@
   <p>Fast local Windows video &amp; audio editor (Python + FFmpeg + WebView2).</p>
   <p>
     <a href="https://github.com/Nitoeus/Snipwave/releases/latest"><strong>Download Snipwave.exe</strong></a>
-    ·
-    <a href="LICENSE">MIT License</a>
   </p>
 </div>
 
