@@ -1,13 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9d8cff"/><stop offset=".5" stop-color="#6c5cf5"/><stop offset="1" stop-color="#1fc2ab"/>
+      <stop offset="0" stop-color="#9d8cff"/>
+      <stop offset=".5" stop-color="#6c5cf5"/>
+      <stop offset="1" stop-color="#1fc2ab"/>
     </linearGradient>
-    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#g)"/>
   <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#s)"/>
-  <polygon points="96.0,50.0 137.4,75.9 124.0,152.5 96.0,170.0" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-  <polygon points="157.3,77.3 200.0,104.0 146.8,137.3" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-  <g fill="#fff" fill-opacity=".6"><rect x="63.0" y="202.0" width="9.0" height="10.0" rx="4.5"/><rect x="76.0" y="198.0" width="9.0" height="18.0" rx="4.5"/><rect x="89.0" y="192.0" width="9.0" height="30.0" rx="4.5"/><rect x="102.0" y="197.0" width="9.0" height="20.0" rx="4.5"/><rect x="115.0" y="188.0" width="9.0" height="38.0" rx="4.5"/><rect x="128.0" y="195.0" width="9.0" height="24.0" rx="4.5"/><rect x="141.0" y="192.0" width="9.0" height="30.0" rx="4.5"/><rect x="154.0" y="199.0" width="9.0" height="16.0" rx="4.5"/><rect x="167.0" y="202.0" width="9.0" height="10.0" rx="4.5"/><rect x="180.0" y="204.0" width="9.0" height="6.0" rx="4.5"/></g>
+  <polygon points="74.0,46.0 119.9,69.3 107.0,145.2 74.0,162.0" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="136.5,77.8 188.0,104.0 126.7,135.2" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#fff" fill-opacity=".68">
+    <rect x="67.5" y="193" width="9" height="10" rx="4.5"/>
+    <rect x="81.5" y="189" width="9" height="18" rx="4.5"/>
+    <rect x="95.5" y="184" width="9" height="28" rx="4.5"/>
+    <rect x="109.5" y="189" width="9" height="18" rx="4.5"/>
+    <rect x="123.5" y="180" width="9" height="36" rx="4.5"/>
+    <rect x="137.5" y="188" width="9" height="20" rx="4.5"/>
+    <rect x="151.5" y="183" width="9" height="30" rx="4.5"/>
+    <rect x="165.5" y="190" width="9" height="16" rx="4.5"/>
+    <rect x="179.5" y="193" width="9" height="10" rx="4.5"/>
+  </g>
 </svg>

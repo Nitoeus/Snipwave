@@ -227,7 +227,7 @@ class H(BaseHTTPRequestHandler):
             name = os.path.basename(p[8:])
             f = os.path.join(APP_DIR, "assets", name)
             if name and os.path.isfile(f):
-                self.send_file(f, cache=True)
+                self.send_file(f, cache=False)
             else:
                 self.send_error(404)
         elif p.startswith("/extra/"):
