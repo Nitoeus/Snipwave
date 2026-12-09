@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Packaging / binaries
+dist/
+build/
+*.spec
+*.exe
+
+# Logs & local caches
+*.log
+*.log.*
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/

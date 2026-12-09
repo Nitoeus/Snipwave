@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="tr" data-theme="purple">
+<head>
+<meta charset="utf-8">
+<title>Snipwave</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+
+
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 256 256" aria-hidden="true">
+      <defs>
+        <linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="lg1"/><stop offset=".55" class="lg2"/><stop offset="1" class="lg3"/></linearGradient>
+        <linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#lgG)"/>
+      <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#lgS)"/>
+      <polygon points="96.0,50.0 137.4,75.9 124.0,152.5 96.0,170.0" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="157.3,77.3 200.0,104.0 146.8,137.3" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+      <g fill="#fff" fill-opacity=".6"><rect x="63" y="202" width="9" height="10" rx="4.5"/><rect x="76" y="198" width="9" height="18" rx="4.5"/><rect x="89" y="192" width="9" height="30" rx="4.5"/><rect x="102" y="197" width="9" height="20" rx="4.5"/><rect x="115" y="188" width="9" height="38" rx="4.5"/><rect x="128" y="195" width="9" height="24" rx="4.5"/><rect x="141" y="192" width="9" height="30" rx="4.5"/><rect x="154" y="199" width="9" height="16" rx="4.5"/><rect x="167" y="202" width="9" height="10" rx="4.5"/><rect x="180" y="204" width="9" height="6" rx="4.5"/></g>
+    </svg>
+    <span>Snip<b>wave</b></span>
+  </div>
+  <div class="htools">
+    <button class="btn sm" id="btnProjOpen" data-tip="Proje aç (Ctrl+Shift+O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Aç</button>
+    <button class="btn sm" id="btnProjSave" data-tip="Projeyi kaydet (Ctrl+S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Kaydet</button>
+    <button class="btn sm" id="btnOverlays" data-tip="Metin, filigran ve altyazı"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Katmanlar<span class="qcnt mono" id="ovCount" style="display:none">0</span></button>
+    <button class="btn sm" id="btnQueue" data-tip="Toplu dışa aktarma kuyruğu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Kuyruk<span class="qcnt mono" id="qCount" style="display:none">0</span></button>
+  </div>
+  <div class="spacer"></div>
+  <button class="updbtn" id="btnUpdate" style="display:none" data-tip="Yeni sürüm mevcut"><span class="upddot"></span><span id="btnUpdateTxt">Yeni sürüm</span></button>
+  <button class="presetbtn" id="presetBtn" data-tip="Dışa aktarma ön ayarı">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--acc2)" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+    <div class="t"><b id="presetName">—</b><small id="presetSum">—</small></div>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <button class="ib" id="btnSettings" data-tip="Ayarlar (Ctrl+,)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="btn primary exportbtn" id="btnExport" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Dışa Aktar</button>
+</header>
+<div class="menu" id="presetMenu"></div>
+
+<main>
+  <!-- ======================= MEDYA ======================= -->
+  <aside id="lib">
+    <div class="ph">
+      <h3><i></i>Medya<span class="hcnt mono" id="libCount" style="display:none"></span></h3>
+      <button class="btn sm" id="btnFolder" data-tip="Klasör seç (Ctrl+O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Klasör</button>
+      <button class="btn sm" id="btnFiles" data-tip="Dosya içe aktar (Ctrl+I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Dosya</button>
+    </div>
+    <div class="libtools">
+      <input class="inp" id="libSearch" placeholder="Ara…">
+      <select id="libSort">
+        <option value="new">En yeni</option><option value="old">En eski</option><option value="name">Ada göre</option><option value="size">Boyuta göre</option>
+      </select>
+    </div>
+    <div class="libdir" id="libDir" style="display:none">
+      <a id="libUp" title="Üst klasör"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+      <svg class="libdir-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span id="libDirText"></span>
+      <a id="libRefresh" title="Yenile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></a>
+      <a id="libOpenDir" title="Gezgin'de aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    </div>
+    <div id="libSelBar" class="libselbar" style="display:none"></div>
+    <div id="libGrid"></div>
+  </aside>
+
+  <div class="gut v" data-gut="libW" title="Sürükleyerek genişlet · çift tık: sıfırla"></div>
+  <!-- ======================= ÖNİZLEME ======================= -->
+  <section class="stage">
+    <div class="projbar">
+      <span>Oran</span>
+      <div class="seg2" id="aspectSeg">
+        <button data-v="orig">Orijinal</button>
+        <button data-v="16:9"><i class="ar" style="width:14px;height:8px"></i>16:9</button>
+        <button data-v="9:16"><i class="ar" style="width:8px;height:14px"></i>9:16</button>
+        <button data-v="1:1"><i class="ar" style="width:11px;height:11px"></i>1:1</button>
+        <button data-v="4:5"><i class="ar" style="width:10px;height:12px"></i>4:5</button>
+      </div>
+      <span style="margin-left:8px">Boşluk</span>
+      <div class="seg2" id="bgSeg">
+        <button data-v="black">Siyah</button>
+        <button data-v="blur">Bulanık</button>
+      </div>
+      <div class="spacer"></div>
+      <span class="mono" id="canvasInfo"></span>
+    </div>
+    <div class="stagebody">
+      <div id="viewer">
+        <div id="frame">
+          <canvas id="bgc" width="96" height="96"></canvas>
+          <video id="vA" preload="auto" playsinline></video>
+          <video id="vB" preload="auto" playsinline></video>
+          <div id="ovLayer"></div>
+          <div class="gridl"></div>
+          <div class="zoomchip mono" id="zoomChip"></div>
+          <div class="hintchip">Sürükle: kaydır · Tekerlek: %10 zoom · Çift tık: sığdır</div>
+        </div>
+        <div class="placeholder" id="placeholder">
+          <div>
+            <div class="big"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></div>
+            <h2>Timeline boş</h2>
+            <div>Soldan bir klibi sürükle ya da + ile ekle.<br>Gezgin'den dosya da bırakabilirsin.</div>
+          </div>
+        </div>
+        <div class="overlay-msg" id="busy"><div><div class="spin"></div><div id="busyText">Yükleniyor…</div><div class="mono" id="busyPct" style="color:var(--dim);margin-top:6px"></div></div></div>
+      </div>
+      <div id="vuMeter" title="Canlı ses seviyesi (VU / dB)">
+        <button id="vuClip" type="button" title="Clipping göstergesi (sıfırlamak için tıkla)">CLIP</button>
+        <canvas id="vuCanvas" width="32" height="220"></canvas>
+        <div class="vulbl mono"><span>L</span><span>R</span></div>
+        <div class="vudb mono" id="vuDb">-∞</div>
+      </div>
+    </div>
+    <div class="transport">
+      <div id="fsSeek"><div id="fsTrack"><div id="fsFill"></div></div></div>
+      <div class="tleft"><div class="time mono"><b id="tCur">00:00.00</b> / <span id="tDur">00:00.00</span></div></div>
+      <button class="ib" id="bStart" data-tip="Başa git (Home)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ib" id="bPrev" data-tip="1 kare geri (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ib play" id="bPlay" data-tip="Oynat / Durdur (Boşluk)"><svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="ib" id="bNext" data-tip="1 kare ileri (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="ib" id="bEnd" data-tip="Sona git (End)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <div class="tright">
+        <button class="ib" id="bSnap" data-tip="Kare yakala — PNG (Ctrl+Shift+S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button class="ib" id="bVu" data-tip="Canlı ses ölçeri göster/gizle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="4" height="10" rx="1"/><rect x="10" y="5" width="4" height="15" rx="1"/><rect x="16" y="13" width="4" height="7" rx="1"/></svg></button>
+        <button class="ib" id="bLoop" data-tip="Döngü (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+        <div class="pvol" id="pVolWrap" data-tip="Önizleme sesi (dışa aktarmayı etkilemez)">
+          <button class="ib" id="bMute" data-tip="Önizleme sesi (M)"><svg id="icoVol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+          <input type="range" class="rng pvol-rng" id="pVol" min="0" max="100" step="1" value="100" aria-label="Önizleme sesi">
+          <span class="mono pvol-val" id="pVolVal">100%</span>
+        </div>
+        <button class="ib" id="bFs" data-tip="Tam ekran (F)"><svg id="icoFs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="gut v" data-gut="inspW" title="Sürükleyerek genişlet · çift tık: sıfırla"></div>
+  <!-- ======================= KLİP AYARLARI ======================= -->
+  <aside id="insp"></aside>
+</main>
+<div class="gut h" data-gut="tlH" title="Sürükleyerek timeline'ı büyüt · çift tık: sıfırla"></div>
+
+<!-- ======================= TIMELINE ======================= -->
+<div class="tl">
+  <div class="tltools">
+    <button class="ib" id="tSplit" data-tip="Böl (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></button>
+    <button class="ib" id="tMerge" data-tip="Kesilmiş klipleri birleştir (J)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h6m0 0l-3-3m3 3l-3 3M21 12h-6m0 0l3-3m-3 3l3 3M12 5v14"/></svg></button>
+    <button class="ib" id="tTrimL" data-tip="Solunu kırp (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v16M3 8l4 4-4 4M16 6h4v12h-4"/></svg></button>
+    <button class="ib" id="tTrimR" data-tip="Sağını kırp (W)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v16M21 8l-4 4 4 4M8 6H4v12h4"/></svg></button>
+    <button class="ib" id="tDup" data-tip="Çoğalt (Ctrl+D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+    <button class="ib danger" id="tDel" data-tip="Sil (Del)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg></button>
+    <button class="ib" id="tDetach" data-tip="Sesi ayır — alt şeride (U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M2 3l5 5"/></svg></button>
+    <div class="sep"></div>
+    <button class="ib" id="tUndo" data-tip="Geri al (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button class="ib" id="tRedo" data-tip="Yinele (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+    <div class="sep"></div>
+    <button class="ib" id="tMarker" data-tip="İşaretçi ekle (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></button>
+    <button class="ib" id="tSilence" data-tip="Sessizlikleri tespit et ve kes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></button>
+    <span class="info mono" id="tlInfo"></span>
+    <div class="spacer"></div>
+    <button class="ib" id="tHelp" data-tip="Kısayollar">?</button>
+    <div class="zoom">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M21 21l-5-5"/></svg>
+      <input type="range" id="zoom" min="0" max="1000" value="0">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M21 21l-5-5"/></svg>
+    </div>
+    <button class="ib" id="tFit" data-tip="Sığdır (0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ib danger" id="tClear" data-tip="Timeline'ı temizle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11l4 4M14 11l-4 4"/></svg></button>
+  </div>
+  <div class="tlmain">
+    <div class="tlhead">
+      <div class="tlhcorner"><span>Şeritler</span><button class="tlhreset" id="tlHReset" type="button" title="Şerit yüksekliklerini sıfırla">↺</button></div>
+      <div class="tlheadview" id="tlHeadView"><div id="tlHead"></div></div>
+      <div class="tlhres" id="tlHeadRes" title="Sürükleyerek genişlet · çift tık: sıfırla"></div>
+    </div>
+    <div class="tlbox" id="tlBox">
+      <canvas id="tlRuler" title="Tıkla / sürükle: konuma git"></canvas>
+      <div class="tlarea" id="tlArea">
+        <canvas id="tlCanvas"></canvas>
+        <div id="tlWrap"><div id="tlInner"><div id="tlEmpty"><span>Klipleri buraya sürükle<small>Video üst şeride, müzik / ses alt şeride gider</small></span></div><div id="clipLayer"></div><div id="tlMarquee"></div><div id="dropMark"></div><div id="playhead"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="card2" id="modalCard"></div></div>
+<div class="modal" id="smodal"><div class="settings" id="settingsBox"></div></div>
+<div class="modal" id="amodal"><div class="settings appset" id="appSetBox"></div></div>
+<div id="expDock"></div>
+<div id="toast"></div>
+<div id="dropAll"><div><b>Bırak</b><span>Video, ses dosyası ya da klasör</span></div></div>
+
+
+<svg id="swFxSvg" width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
+  <defs>
+    <filter id="swVideoFx" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR id="swFxR" type="linear" slope="1" intercept="0"/>
+        <feFuncG id="swFxG" type="linear" slope="1" intercept="0"/>
+        <feFuncB id="swFxB" type="linear" slope="1" intercept="0"/>
+      </feComponentTransfer>
+      <feColorMatrix id="swFxSat" type="saturate" values="1"/>
+      <feConvolveMatrix id="swFxSharp" order="3" kernelMatrix="0 0 0 0 1 0 0 0 0" edgeMode="duplicate" preserveAlpha="true"/>
+    </filter>
+  </defs>
+</svg>
+
+<script>
+var TOKEN = "__TOKEN__";
+var RAW_SYSLANG = "__SYSLANG__";
+window.TOKEN = TOKEN;
+window.RAW_SYSLANG = RAW_SYSLANG;
+</script>
+<script type="module" src="/static/main.js"></script>
+
+</body>
+</html>
