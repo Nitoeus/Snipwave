@@ -15,7 +15,3 @@
 - **Export:** H.264/HEVC (CPU, NVENC, QSV, AMF), Instant Cut (`-c copy`), GIF/WebP, MP3/M4A/WAV, batch queue.
 - **Auto-Update:** Checks GitHub Releases on startup and updates `Snipwave.exe` in one click.
 
-```powershell
-python -m pip install -r requirements.txt
-python snipwave.py
-```
