@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Packaging & binaries
+build/
+dist/
+releases/
+*.spec
+*.exe
+
+# Logs & environment
+*.log
+*.log.*
+.env
+.env.*
+
+# IDE / OS / AI tools
+.vscode/
+.idea/
+.claude/
+.superpowers/
+.DS_Store
+Thumbs.db
+desktop.ini
