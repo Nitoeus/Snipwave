@@ -1,4 +1,4 @@
-﻿name: Release
+name: Release
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (Ã¶r. v1.0.1)"
+        description: "Release tag (ör. v1.0.1)"
         required: true
         default: "v1.0.0"
 
@@ -93,4 +93,3 @@ jobs:
             dist/Snipwave-Setup.exe
             dist/Snipwave.exe
             dist/SHA256SUMS.txt
-
